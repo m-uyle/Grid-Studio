@@ -1,0 +1,239 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer components {
+  .segmented-tabs {
+    position: relative;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: var(--ctrl-inset);
+    align-items: stretch;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--ctrl-h);
+    padding: var(--ctrl-inset);
+    margin: 0;
+    overflow-x: auto;
+    background-color: transparent;
+    border: none;
+    border-radius: var(--radius);
+  }
+
+  @supports (scrollbar-width: none) {
+    .segmented-tabs {
+      scrollbar-width: none;
+    }
+  }
+
+  .segmented-tabs[data-fit="hug"] {
+    display: inline-flex;
+    flex: 0 0 auto;
+    inline-size: auto;
+    max-inline-size: 100%;
+  }
+
+  .segmented-tabs[data-size="sm"] {
+    block-size: var(--ctrl-h-sm);
+  }
+
+  .segmented-tabs-btn {
+    position: relative;
+    display: inline-flex;
+    gap: var(--space-1);
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: 100%;
+    padding: 0 var(--segmented-btn-px, var(--space-2));
+    overflow: hidden;
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-base);
+    line-height: var(--lh-tight);
+    color: var(--text-muted);
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-inner);
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+
+    &:not([aria-selected="true"], [aria-pressed="true"], :disabled) {
+      &:hover {
+        color: var(--text-main);
+        background-color: var(--ui-tint-hover);
+      }
+
+      &:active {
+        color: var(--text-main);
+        background-color: var(--ui-tint-active);
+      }
+    }
+
+    &:focus-visible {
+      outline: var(--border-hairline) solid var(--ui-focus);
+      outline-offset: calc(-1 * var(--border-hairline));
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: var(--opacity-disabled);
+    }
+
+    &:is([aria-selected="true"], [aria-pressed="true"]) {
+      color: var(--ui-solid-text);
+      background-color: var(--ui-solid);
+    }
+  }
+
+  @supports (user-select: none) {
+    .segmented-tabs-btn {
+      user-select: none;
+    }
+  }
+
+  .segmented-tabs-label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .segmented-tabs[data-fit="hug"] .segmented-tabs-btn {
+    flex: 0 0 auto;
+    inline-size: auto;
+  }
+
+  .segmented-tabs[data-size="sm"] .segmented-tabs-btn {
+    font-size: var(--fs-micro);
+  }
+
+  .segmented-tabs-btn svg {
+    display: block;
+    flex-shrink: 0;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
+  }
+
+  /* Underline domain switcher variant */
+  .segmented-tabs[data-variant="underline"] {
+    gap: 0;
+    padding: 0;
+    border-block-end: var(--border-hairline) solid var(--ui-line);
+    border-radius: 0;
+
+    & .segmented-tabs-btn {
+      color: var(--text-faint);
+      border-radius: 0;
+
+      &:not([aria-selected="true"], [aria-pressed="true"], :disabled):hover {
+        color: var(--text-muted);
+      }
+
+      &:is([aria-selected="true"], [aria-pressed="true"]) {
+        color: var(--text-main);
+        background-color: transparent;
+
+        &::after {
+          border-block-end-color: currentcolor;
+        }
+      }
+
+      &::after {
+        position: absolute;
+        inset-block-end: 0;
+        inset-inline: 0;
+        pointer-events: none;
+        content: "";
+        border-block-end: var(--border-focus) solid transparent;
+        transition: border-color var(--dur-fast) var(--ease-out);
+      }
+    }
+  }
+
+  /* Sliding underline via CSS Anchor Positioning (progressive enhancement) */
+  @supports (anchor-name: --tab-active) and
+    (position-anchor: --tab-active) and
+    (anchor-scope: --tab-active) {
+    .segmented-tabs[data-variant="underline"] {
+      anchor-scope: --tab-active;
+
+      & .segmented-tabs-btn {
+        &::after {
+          content: none;
+        }
+
+        &:is([aria-selected="true"], [aria-pressed="true"]) {
+          anchor-name: --tab-active;
+        }
+      }
+
+      &::before {
+        position: absolute;
+        inset-block-end: 0;
+        inset-inline: anchor(self-start) anchor(self-end);
+        block-size: var(--border-focus);
+        position-anchor: --tab-active;
+        pointer-events: none;
+        content: "";
+        background-color: var(--text-main);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .segmented-tabs[data-variant="underline"]::before {
+        transition: inset-inline var(--dur-fast) var(--ease-out);
+      }
+    }
+  }
+
+  @media (width <= 600px) {
+    .segmented-tabs[data-compact-fill="true"] {
+      display: grid;
+      inline-size: 100%;
+
+      & .segmented-tabs-btn {
+        flex: initial;
+        inline-size: 100%;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .segmented-tabs {
+      border: var(--border-hairline) solid ButtonText;
+    }
+
+    .segmented-tabs-btn:is([aria-selected="true"], [aria-pressed="true"]) {
+      color: HighlightText;
+      background-color: Highlight;
+      border: var(--border-focus) solid Highlight;
+    }
+
+    .segmented-tabs[data-variant="underline"] {
+      border: none;
+      border-block-end: var(--border-hairline) solid ButtonText;
+
+      & .segmented-tabs-btn:is([aria-selected="true"], [aria-pressed="true"]) {
+        color: CanvasText;
+        background-color: transparent;
+        border: none;
+
+        &::after {
+          border-block-end-color: CanvasText;
+        }
+      }
+
+      &::before {
+        background-color: CanvasText;
+      }
+    }
+  }
+}

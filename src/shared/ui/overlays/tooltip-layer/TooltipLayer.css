@@ -1,0 +1,89 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer components {
+  .ui-tooltip {
+    --tooltip-max-w: 16rem;
+
+    position: fixed;
+    inset: auto;
+    top: var(--tip-y, 0);
+    left: var(--tip-x, 0);
+    z-index: var(--z-tooltip);
+    width: max-content;
+    max-width: var(--tooltip-max-w);
+    padding: var(--space-1) var(--space-2);
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--fs-micro);
+    font-weight: var(--fw-base);
+    line-height: var(--lh-snug);
+    color: var(--ui-solid-text);
+    text-align: start;
+    overflow-wrap: break-word;
+    pointer-events: none;
+    background-color: var(--ui-solid);
+    border: none;
+    border-radius: var(--radius);
+    opacity: 0;
+    transition-timing-function: var(--ease-out);
+    transition-duration: var(--dur-fast);
+    transition-property: opacity, display, overlay;
+  }
+
+  @supports (transition-behavior: allow-discrete) {
+    .ui-tooltip {
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  @supports (user-select: none) {
+    .ui-tooltip {
+      user-select: none;
+    }
+  }
+
+  /* purgecss start ignore */
+  .ui-tooltip.is-open {
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  /* purgecss end ignore */
+
+  /* biome-ignore lint/suspicious/useBaseline: Popover top-layer progressive enhancement guarded by @supports */
+  @supports selector(:popover-open) {
+    /* biome-ignore lint/suspicious/useBaseline: Guarded by @supports selector(:popover-open) */
+    .ui-tooltip:popover-open {
+      pointer-events: auto;
+      opacity: 1;
+    }
+
+    /* biome-ignore lint/suspicious/useBaseline: Entry transition progressive enhancement */
+    @starting-style {
+      /* biome-ignore lint/suspicious/useBaseline: Guarded by @supports selector(:popover-open) */
+      .ui-tooltip:popover-open {
+        opacity: 0;
+      }
+    }
+  }
+
+  /* purgecss start ignore */
+  .ui-tooltip.is-top {
+    transform: translate(-50%, -100%);
+  }
+
+  .ui-tooltip.is-bottom {
+    transform: translate(-50%, 0);
+  }
+
+  /* purgecss end ignore */
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-tooltip {
+      transition: none;
+    }
+  }
+}

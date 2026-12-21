@@ -1,0 +1,195 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer components {
+  .ui-toast-region {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-toast);
+    pointer-events: none;
+  }
+
+  .ui-toast {
+    --toast-bottom: calc(var(--space-6) * 3);
+    --toast-offset-y: var(--space-1);
+    --toast-viewport-gutter: calc(var(--space-4) * 2);
+
+    position: fixed;
+    inset: auto auto var(--toast-bottom) 50%;
+    z-index: var(--z-toast);
+    display: none;
+    gap: var(--space-2);
+    align-items: center;
+    inline-size: max-content;
+    max-inline-size: calc(100dvw - var(--toast-viewport-gutter));
+    padding-block: var(--space-2);
+    padding-inline: var(--space-3) var(--space-2);
+    margin: 0;
+    font-size: var(--fs-base);
+    font-weight: var(--fw-base);
+    line-height: var(--lh-base);
+    color: var(--ui-solid-text);
+    text-align: start;
+    white-space: normal;
+    pointer-events: auto;
+    background-color: var(--ui-solid);
+    border: none;
+    border-radius: calc(var(--radius-inner) + var(--space-2));
+    opacity: 0;
+    transform: translateX(-50%) translateY(var(--toast-offset-y));
+    transition:
+      opacity var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+
+  .ui-toast.is-error {
+    color: var(--danger-solid-text);
+    background-color: var(--danger-solid);
+  }
+
+  .ui-toast-msg {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-toast-close {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--space-6);
+    block-size: var(--space-6);
+    color: inherit;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-inner);
+    opacity: var(--opacity-soft);
+  }
+
+  .ui-toast-close::after {
+    position: absolute;
+    inset: calc(-1 * var(--space-1));
+    content: "";
+  }
+
+  .ui-toast-close:hover {
+    background-color: var(--ui-solid-hover-tint);
+    opacity: 1;
+  }
+
+  .ui-toast-close:focus-visible {
+    outline: var(--border-focus) solid currentcolor;
+    outline-offset: var(--border-focus);
+    opacity: 1;
+  }
+
+  @media (width <= 1024px) {
+    .ui-toast {
+      --toast-bottom: calc(var(--space-6) * 4);
+    }
+  }
+
+  @media (height <= 450px) {
+    .ui-toast {
+      --toast-bottom: calc(var(--space-7) * 2);
+    }
+  }
+
+  .ui-toast.show {
+    --toast-offset-y: 0px;
+
+    display: inline-flex;
+    opacity: 1;
+  }
+
+  /* biome-ignore lint/suspicious/useBaseline: Progressive enhancement for native Top Layer popover (Baseline 2025) with .show fallback */
+  @supports selector(:popover-open) {
+    /* biome-ignore lint/suspicious/useBaseline: Gated by @supports selector(:popover-open) */
+    .ui-toast:popover-open {
+      --toast-offset-y: 0px;
+
+      display: inline-flex;
+      opacity: 1;
+    }
+  }
+
+  @supports (transition-behavior: allow-discrete) {
+    .ui-toast {
+      transition:
+        opacity var(--dur-fast) var(--ease-out),
+        transform var(--dur-fast) var(--ease-out),
+        display var(--dur-fast) var(--ease-out),
+        overlay var(--dur-fast) var(--ease-out);
+      transition-behavior: allow-discrete;
+    }
+
+    /* biome-ignore lint/suspicious/useBaseline: Progressive enhancement for entry animation from display:none */
+    @starting-style {
+      .ui-toast.show {
+        --toast-offset-y: var(--space-1);
+
+        opacity: 0;
+      }
+
+      /* biome-ignore lint/suspicious/useBaseline: Gated by @supports selector(:popover-open) */
+      @supports selector(:popover-open) {
+        /* biome-ignore lint/suspicious/useBaseline: Gated by @supports selector(:popover-open) */
+        .ui-toast:popover-open {
+          --toast-offset-y: var(--space-1);
+
+          opacity: 0;
+        }
+      }
+    }
+  }
+
+  .ui-toast-action {
+    flex-shrink: 0;
+    block-size: var(--space-6);
+    padding-block: 0;
+    padding-inline: var(--space-2);
+    font-family: var(--font-sans);
+    font-size: var(--fs-micro);
+    font-weight: var(--fw-base);
+    line-height: var(--lh-tight);
+    color: inherit;
+    cursor: pointer;
+    background-color: var(--ui-solid-hover-tint);
+    border: none;
+    border-radius: var(--radius-inner);
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .ui-toast-action:hover {
+    background-color: var(--ui-solid-divider);
+  }
+
+  .ui-toast-action:active {
+    background-color: var(--ui-solid-divider);
+    opacity: var(--opacity-soft);
+  }
+
+  .ui-toast-action:focus-visible {
+    outline: var(--border-focus) solid currentcolor;
+    outline-offset: var(--border-focus);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-toast,
+    .ui-toast-action {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ui-toast {
+      border: var(--border-hairline) solid ButtonText;
+    }
+  }
+}

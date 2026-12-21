@@ -1,0 +1,86 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer components {
+  .axis-link-toggle {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--icon-slot-w);
+    block-size: var(--ctrl-h);
+    padding: 0;
+    color: var(--text-faint);
+    cursor: pointer;
+    background-color: transparent;
+    border: var(--border-hairline) solid transparent;
+    border-radius: var(--radius);
+    opacity: var(--opacity-muted);
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      opacity var(--dur-fast) var(--ease-out);
+
+    &::after {
+      position: absolute;
+      inset: calc(-1 * var(--space-1));
+      content: "";
+    }
+
+    &.is-linked {
+      color: var(--text-muted);
+      opacity: 1;
+    }
+
+    &:hover:not([aria-disabled="true"], :disabled),
+    &:focus-visible:not([aria-disabled="true"], :disabled),
+    &.is-linked:hover:not([aria-disabled="true"], :disabled),
+    &.is-linked:active:not([aria-disabled="true"], :disabled) {
+      color: var(--text-main);
+      opacity: 1;
+    }
+
+    &:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    &:focus-visible {
+      outline: var(--border-focus) solid var(--ui-focus);
+      outline-offset: var(--outline-offset);
+    }
+
+    &[aria-disabled="true"],
+    &:disabled {
+      color: var(--text-faint);
+      cursor: not-allowed;
+      opacity: var(--opacity-subtle);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .axis-link-toggle::after {
+      inset: calc(-1 * var(--space-2));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .axis-link-toggle {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .axis-link-toggle {
+      border-color: ButtonText;
+
+      &.is-linked {
+        color: HighlightText;
+        background-color: Highlight;
+        border: var(--border-focus) solid Highlight;
+      }
+    }
+  }
+}

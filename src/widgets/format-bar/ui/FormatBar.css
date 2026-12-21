@@ -1,0 +1,255 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer widgets {
+  /* Browser-Tab Top Bar docked seamlessly above the recessed canvas */
+  .viewport-top-bar,
+  .viewport-top-left,
+  .header-format-nav {
+    display: flex;
+    flex: 1 1 auto;
+    gap: var(--tab-gap);
+    align-items: flex-end;
+    min-inline-size: 0;
+  }
+
+  .viewport-top-bar {
+    --tab-min-w: 3.25rem;
+    --tab-max-w: 18rem;
+    --tab-compact-min-w: 3rem;
+
+    justify-content: space-between;
+  }
+
+  /* Browser Tab Strip & Top Left Container */
+  .viewport-top-left,
+  .header-format-nav {
+    max-inline-size: 100%;
+  }
+
+  .floating-format-nav {
+    position: relative;
+  }
+
+  .floating-format-island {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 1 auto;
+    gap: var(--tab-gap);
+    align-items: flex-end;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    block-size: var(--tab-h);
+    padding: 0;
+    overflow: visible;
+    background-color: transparent;
+    border: none;
+  }
+
+  .format-add-wrap {
+    position: relative;
+    z-index: var(--z-local);
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    block-size: var(--ctrl-h);
+    margin-block-end: var(--tab-gap);
+  }
+
+  .ui-btn.format-add-btn,
+  .ui-btn.format-all-btn {
+    color: var(--ui-shell-text);
+    background-color: transparent;
+    background-clip: padding-box;
+    border: none;
+    border-radius: var(--radius);
+  }
+
+  .ui-btn.format-add-btn {
+    flex: 0 0 var(--ctrl-h);
+    inline-size: var(--ctrl-h);
+    min-inline-size: var(--ctrl-h);
+    block-size: var(--ctrl-h);
+    padding: 0;
+  }
+
+  .ui-btn.format-add-btn:hover:not(:disabled),
+  .ui-btn.format-add-btn[aria-expanded="true"]:not(:disabled),
+  .ui-btn.format-all-btn:hover:not(:disabled),
+  .ui-btn.format-all-btn.is-open {
+    color: var(--text-main);
+    background-color: var(--ui-shell-hover);
+  }
+
+  .ui-btn.format-add-btn:active:not(:disabled),
+  .ui-btn.format-all-btn:active:not(:disabled) {
+    color: var(--text-main);
+    background-color: var(--ui-shell-active);
+  }
+
+  .format-add-btn svg {
+    display: block;
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
+  }
+
+  .ui-btn.mobile-sidebar-toggle-btn {
+    display: none;
+    flex-shrink: 0;
+    inline-size: var(--tab-h);
+    block-size: var(--tab-h);
+    margin-inline-end: var(--space-1);
+    color: var(--text-main);
+    background-color: var(--ui-bg);
+  }
+
+  .ui-btn.mobile-sidebar-toggle-btn:hover:not(:disabled) {
+    background-color: var(--ui-hover);
+  }
+
+  .format-tab-actions {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: var(--tab-gap);
+    align-items: center;
+    block-size: var(--ctrl-h);
+    margin-block-end: var(--tab-gap);
+  }
+
+  .ui-btn.format-bar-toggle {
+    flex: 0 0 auto;
+    block-size: var(--ctrl-h);
+    padding-block: 0;
+    padding-inline: var(--space-2);
+    color: var(--ui-shell-text);
+    white-space: nowrap;
+    background-color: transparent;
+    opacity: var(--opacity-muted);
+  }
+
+  .ui-btn.format-bar-toggle:hover:not(:disabled) {
+    color: var(--text-main);
+    background-color: var(--ui-shell-hover);
+    opacity: 1;
+  }
+
+  .ui-btn.format-bar-toggle:active:not(:disabled) {
+    color: var(--text-main);
+    background-color: var(--ui-shell-active);
+    opacity: 1;
+  }
+
+  .ui-btn.format-bar-toggle.is-active {
+    color: var(--text-main);
+    background-color: transparent;
+    opacity: 1;
+  }
+
+  .format-reset-btn {
+    flex: 0 0 auto;
+    inline-size: var(--ctrl-h);
+    block-size: var(--ctrl-h);
+    color: var(--text-danger);
+    background-color: transparent;
+    border: none;
+    border-radius: var(--radius);
+  }
+
+  .format-reset-btn:hover:not(:disabled) {
+    color: var(--text-danger);
+    background-color: var(--danger-subtle);
+  }
+
+  .format-reset-btn:active:not(:disabled) {
+    color: var(--text-danger);
+    background-color: var(--danger-subtle-hover);
+  }
+
+  .format-remove-btn {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 var(--tab-remove-size);
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--tab-remove-size);
+    block-size: var(--tab-remove-size);
+    padding: 0;
+    color: var(--text-muted);
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .format-remove-btn::after {
+    position: absolute;
+    inset: calc(-1 * var(--space-1));
+    content: "";
+  }
+
+  .format-remove-btn:hover:not(:disabled),
+  .format-remove-btn:focus-visible:not(:disabled) {
+    color: var(--text-danger);
+    background-color: var(--danger-subtle);
+  }
+
+  .format-remove-btn:active:not(:disabled) {
+    color: var(--text-danger);
+    background-color: var(--danger-subtle-hover);
+  }
+
+  .format-remove-btn:focus-visible {
+    outline: var(--border-focus) solid var(--ui-focus);
+    outline-offset: var(--outline-offset);
+  }
+
+  .format-remove-btn:disabled {
+    pointer-events: none;
+    cursor: not-allowed;
+    opacity: var(--opacity-disabled);
+  }
+
+  @media (width <= 768px) {
+    .ui-btn.mobile-sidebar-toggle-btn {
+      display: inline-flex;
+    }
+
+    .format-tab-meta {
+      display: none;
+    }
+
+    .format-tab-trigger {
+      gap: var(--space-1);
+      padding-block: 0;
+      padding-inline: var(--space-3) var(--space-1);
+    }
+
+    .format-tab-item.is-single .format-tab-trigger {
+      padding-block: 0;
+      padding-inline: var(--space-4);
+    }
+
+    .ui-btn.format-bar-toggle {
+      padding-block: 0;
+      padding-inline: var(--space-1);
+      font-size: var(--fs-micro);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .floating-format-island {
+      border: var(--border-hairline) solid ButtonText;
+    }
+
+    .ui-btn.format-bar-toggle.is-active,
+    .format-tab-item.active {
+      color: HighlightText;
+      background-color: Highlight;
+      border: var(--border-focus) solid Highlight;
+    }
+  }
+}

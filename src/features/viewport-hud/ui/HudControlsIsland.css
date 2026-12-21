@@ -1,0 +1,91 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer features {
+  .hud-right-islands {
+    display: flex;
+    flex: 0 0 auto;
+    gap: var(--hud-pad);
+    align-items: center;
+    max-inline-size: 100%;
+    margin-inline-start: auto;
+    pointer-events: none;
+  }
+
+  .floating-island.island-family-scale {
+    flex-shrink: 0;
+    padding-block: 0;
+    padding-inline: var(--space-1);
+    overflow: visible;
+  }
+
+  .floating-island.island-zoom {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+
+  .hud-zoom-group {
+    display: flex;
+    gap: var(--ctrl-inset);
+    align-items: center;
+    block-size: 100%;
+  }
+
+  .hud-zoom-val {
+    inline-size: auto;
+    min-inline-size: 4.5ch;
+    padding-block: 0;
+    padding-inline: var(--space-1);
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-base);
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--text-main);
+  }
+
+  .hud-zoom-fit {
+    inline-size: auto;
+    min-inline-size: 0;
+    padding-block: 0;
+    padding-inline: var(--space-2);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-base);
+    color: var(--text-muted);
+    border-radius: var(--radius-inner);
+  }
+
+  .hud-zoom-fit:hover:not(:disabled) {
+    color: var(--text-main);
+  }
+
+  @media (width <= 768px) {
+    .hud-zoom-fit {
+      padding-inline: var(--space-1);
+    }
+  }
+
+  @media (width <= 480px) {
+    .hud-right-islands {
+      gap: var(--space-1);
+    }
+
+    .hud-zoom-group {
+      gap: 0;
+    }
+
+    .hud-zoom-val {
+      padding-inline: var(--space-0-5);
+      font-size: var(--fs-micro);
+    }
+
+    .hud-zoom-fit {
+      padding-inline: var(--space-1);
+      font-size: var(--fs-micro);
+    }
+  }
+}

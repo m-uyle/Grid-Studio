@@ -1,0 +1,227 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer features {
+  /* Base chip styles precede island/density modifiers to preserve ascending specificity */
+  .bottom-hud-chip {
+    box-sizing: border-box;
+    display: inline-flex;
+    gap: var(--space-0-5);
+    align-items: center;
+    block-size: 100%;
+    padding-block: 0;
+    padding-inline: var(--space-1);
+    line-height: var(--lh-tight);
+    white-space: nowrap;
+    cursor: default;
+    background: transparent;
+    border-radius: var(--radius-inner);
+  }
+
+  .bottom-hud-chip:first-child {
+    padding-inline-start: var(--space-2);
+  }
+
+  .bottom-hud-chip:last-child {
+    padding-inline-end: var(--space-2);
+  }
+
+  .bottom-hud-caption {
+    font-size: var(--fs-micro);
+    font-weight: var(--fw-base);
+    line-height: var(--lh-tight);
+    color: var(--text-faint);
+  }
+
+  .bottom-hud-data,
+  .bottom-hud-ratio {
+    font-family: var(--font-sans);
+    font-size: var(--fs-micro);
+    font-weight: var(--fw-base);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--lh-tight);
+    color: var(--text-main);
+  }
+
+  .bottom-hud-ratio {
+    color: var(--text-faint);
+  }
+
+  .floating-island.island-metrics {
+    flex: 0 1 auto;
+    gap: var(--space-0-5);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+
+  .floating-island.island-metrics.is-collapsible {
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .floating-island.island-metrics.is-collapsible .bottom-hud-chip {
+    padding-block: 0;
+    padding-inline: var(--space-2);
+  }
+
+  .floating-island.island-metrics.is-collapsible .bottom-hud-chip:last-child {
+    padding-inline-end: var(--space-3);
+  }
+
+  .hud-metrics-toggle {
+    flex-shrink: 0;
+    gap: var(--space-1);
+    padding-block: 0;
+    padding-inline: var(--space-2);
+    font-weight: var(--fw-base);
+    color: var(--text-main);
+  }
+
+  .hud-metrics-arrow {
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
+    color: var(--text-muted);
+    transform: rotate(0deg);
+  }
+
+  .floating-island.island-metrics.is-expanded .hud-metrics-arrow {
+    transform: rotate(180deg);
+  }
+
+  .hud-metrics-drawer {
+    display: grid;
+    flex: 0 0 0;
+    grid-template-columns: 0fr;
+    inline-size: 0;
+    min-inline-size: 0;
+    block-size: var(--island-h);
+    margin-block: calc(-1 * var(--ctrl-inset));
+    margin-inline: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .hud-metrics-drawer.is-open {
+    flex: 0 1 auto;
+    grid-template-columns: 1fr;
+    inline-size: auto;
+    max-inline-size: 100%;
+    overflow: auto hidden;
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hud-metrics-arrow {
+      transition: transform var(--dur-mid) var(--ease-out);
+    }
+
+    .hud-metrics-drawer {
+      transition:
+        grid-template-columns var(--dur-mid) var(--ease-out),
+        opacity var(--dur-fast) var(--ease-out);
+    }
+  }
+
+  @supports (mask-image: linear-gradient(black, black)) {
+    .hud-metrics-drawer.is-open.can-scroll-right {
+      mask-image: var(--mask-fade-right);
+    }
+
+    .hud-metrics-drawer.is-open.can-scroll-left {
+      mask-image: var(--mask-fade-left);
+    }
+
+    .hud-metrics-drawer.is-open.can-scroll-left.can-scroll-right {
+      mask-image: var(--mask-fade-both);
+    }
+  }
+
+  .hud-metrics-drawer-inner {
+    box-sizing: border-box;
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    min-inline-size: max-content;
+    block-size: var(--island-h);
+    padding: var(--ctrl-inset);
+    overflow: visible;
+  }
+
+  /* purgecss start ignore */
+  .floating-island.island-metrics.density-compact {
+    gap: var(--ctrl-inset);
+    block-size: var(--island-h-compact);
+    padding: var(--ctrl-inset);
+    overflow: hidden;
+  }
+
+  .floating-island.island-metrics.density-compact .bottom-hud-chip {
+    gap: var(--space-1);
+    padding-block: 0;
+    padding-inline: var(--space-2);
+  }
+
+  .floating-island.island-metrics.density-compact .bottom-hud-chip:first-child {
+    padding-inline-start: var(--space-2);
+  }
+
+  .floating-island.island-metrics.density-compact .bottom-hud-chip:last-child {
+    padding-inline-end: var(--space-2);
+  }
+
+  .floating-island.island-metrics.density-grid2x2 {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: var(--space-1) var(--space-3);
+    place-items: center start;
+    block-size: auto;
+    padding-block: var(--space-1);
+    padding-inline: var(--space-3);
+    overflow: visible;
+    border-radius: var(--radius);
+  }
+
+  .floating-island.island-metrics.density-stacked {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    align-items: flex-start;
+    block-size: auto;
+    padding-block: var(--space-1);
+    padding-inline: var(--space-2);
+    overflow: visible;
+    border-radius: var(--radius);
+  }
+
+  .floating-island.island-metrics.density-grid2x2 .bottom-hud-chip,
+  .floating-island.island-metrics.density-stacked .bottom-hud-chip {
+    gap: var(--space-1);
+    block-size: auto;
+    padding: 0;
+    line-height: var(--lh-micro);
+  }
+
+  .floating-island.island-metrics.density-grid2x2 .bottom-hud-chip:first-child,
+  .floating-island.island-metrics.density-grid2x2 .bottom-hud-chip:last-child,
+  .floating-island.island-metrics.density-stacked .bottom-hud-chip:first-child,
+  .floating-island.island-metrics.density-stacked .bottom-hud-chip:last-child {
+    padding: 0;
+  }
+
+  .floating-island.island-metrics.density-grid2x2 .bottom-hud-data,
+  .floating-island.island-metrics.density-grid2x2 .bottom-hud-caption,
+  .floating-island.island-metrics.density-grid2x2 .bottom-hud-ratio,
+  .floating-island.island-metrics.density-stacked .bottom-hud-data,
+  .floating-island.island-metrics.density-stacked .bottom-hud-caption,
+  .floating-island.island-metrics.density-stacked .bottom-hud-ratio {
+    font-size: var(--fs-micro);
+    line-height: var(--lh-micro);
+  }
+
+  /* purgecss end ignore */
+}

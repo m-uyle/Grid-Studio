@@ -1,0 +1,133 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer features {
+  .format-params-row {
+    /* Prevent ScrubberControl W/H labels from shrinking inside narrow grid tracks */
+    --scrubber-label-shrink: 0;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-3);
+    align-items: center;
+    inline-size: 100%;
+  }
+
+  .format-dims-group {
+    /* Tighten ScrubberControl horizontal padding to fit W + Flip + H on one row */
+    --ctrl-pad-x: var(--space-1);
+
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: minmax(0, 1fr) var(--icon-slot-w) minmax(0, 1fr);
+    gap: var(--space-2);
+    place-items: center stretch;
+    min-inline-size: 0;
+  }
+
+  .format-unit-slot {
+    display: flex;
+    gap: var(--space-1);
+    align-items: center;
+    justify-self: end;
+  }
+
+  .format-unit-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    gap: var(--space-1);
+    align-items: center;
+    block-size: var(--ctrl-h);
+    padding-block: 0;
+    padding-inline: var(--space-1);
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-base);
+    line-height: var(--lh-tight);
+    white-space: nowrap;
+    cursor: pointer;
+    background-color: transparent;
+    border: none;
+    border-radius: var(--radius);
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .format-unit-btn:hover:not(:disabled) {
+    background-color: var(--ui-hover);
+  }
+
+  .format-unit-btn:active:not(:disabled) {
+    background-color: var(--ui-active);
+  }
+
+  .format-unit-btn:disabled {
+    cursor: not-allowed;
+    opacity: var(--opacity-disabled);
+  }
+
+  .format-unit-label {
+    color: var(--text-faint);
+  }
+
+  .format-unit-value {
+    min-inline-size: 5ch;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+    text-align: end;
+  }
+
+  .format-unit-btn.is-active .format-unit-value {
+    color: var(--text-main);
+  }
+
+  .format-flip-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+    inline-size: var(--icon-slot-w);
+    block-size: var(--ctrl-h);
+    padding: 0;
+    color: var(--text-muted);
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius);
+    transition:
+      opacity var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  @supports (user-select: none) {
+    .format-flip-btn {
+      user-select: none;
+    }
+  }
+
+  .format-flip-btn::after {
+    position: absolute;
+    inset: calc(-1 * var(--space-1));
+    content: "";
+  }
+
+  .format-flip-btn:hover:not(:disabled),
+  .format-flip-btn:focus-visible:not(:disabled) {
+    color: var(--text-main);
+  }
+
+  .format-flip-btn:disabled {
+    cursor: not-allowed;
+    opacity: var(--opacity-disabled);
+  }
+
+  .format-flip-btn svg {
+    display: block;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
+  }
+}

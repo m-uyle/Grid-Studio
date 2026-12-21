@@ -1,0 +1,83 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer features {
+  .floating-island {
+    box-sizing: border-box;
+    display: flex;
+    gap: var(--ctrl-inset);
+    align-items: center;
+    block-size: var(--island-h);
+    padding: var(--ctrl-inset);
+    overflow: hidden;
+    pointer-events: auto;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius);
+  }
+
+  .hud-ctrl-btn {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    block-size: 100%;
+    padding-block: 0;
+    padding-inline: var(--space-2);
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-base);
+    line-height: var(--lh-tight);
+    color: var(--text-main);
+    white-space: nowrap;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-inner);
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  @supports (user-select: none) {
+    .hud-ctrl-btn {
+      user-select: none;
+    }
+  }
+
+  .hud-ctrl-btn::after {
+    position: absolute;
+    inset: calc(-1 * var(--space-1)) calc(-1 * var(--space-0-5));
+    content: "";
+  }
+
+  .hud-ctrl-btn:hover:not(:disabled) {
+    background-color: var(--ui-hover);
+  }
+
+  .hud-ctrl-btn:active:not(:disabled) {
+    background-color: var(--ui-active);
+  }
+
+  .hud-ctrl-btn svg {
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
+  }
+
+  @media (width <= 768px) {
+    .floating-island {
+      max-inline-size: 100%;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .floating-island,
+    .hud-ctrl-btn {
+      border: var(--border-hairline) solid ButtonText;
+    }
+  }
+}

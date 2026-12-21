@@ -1,0 +1,55 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer widgets {
+  /* Per-Artboard Floating Metrics Islands (Family View) */
+  .cad-family-metrics-overlay {
+    z-index: var(--z-overlay);
+  }
+
+  .family-metrics-pill {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: max-content;
+    max-inline-size: none;
+    overflow: visible;
+    pointer-events: auto;
+    cursor: pointer;
+    transform: translate3d(calc(var(--pill-x) - 50%), var(--pill-y), 0);
+    transition:
+      background-color var(--dur-mid) var(--ease-out),
+      color var(--dur-mid) var(--ease-out);
+  }
+
+  .cad-family-metrics-overlay.is-pan-passthrough .family-metrics-pill {
+    pointer-events: none;
+  }
+
+  .family-metrics-pill .bottom-hud-chip {
+    cursor: pointer;
+  }
+
+  .family-metrics-pill:hover {
+    background-color: var(--ui-hover);
+  }
+
+  .family-metrics-pill.is-active {
+    color: var(--text-main);
+    background-color: transparent;
+  }
+
+  @media (forced-colors: active) {
+    .family-metrics-pill {
+      border: var(--border-hairline) solid ButtonText;
+    }
+
+    .family-metrics-pill.is-active {
+      color: HighlightText;
+      background-color: Highlight;
+      border: var(--border-focus) solid Highlight;
+    }
+  }
+}

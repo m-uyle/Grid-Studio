@@ -1,0 +1,29 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer components {
+  .control-action-row {
+    --row-action-fg: var(--text-muted);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-auto-columns: auto;
+    grid-auto-flow: column;
+    gap: var(--row-gap, var(--space-1));
+    align-items: center;
+    inline-size: 100%;
+    min-inline-size: 0;
+
+    &:focus-within {
+      --row-action-fg: var(--text-main);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        --row-action-fg: var(--text-main);
+      }
+    }
+  }
+}

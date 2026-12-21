@@ -1,0 +1,191 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer features {
+  /* ==========================================================================
+     Export Modal Shell & Navigation Tabs
+     ========================================================================== */
+  .export-modal {
+    --export-stage-h: 21.5rem;
+    --export-px: var(--space-6);
+    --export-body-pt: var(--space-4);
+    --export-body-pb: var(--space-5);
+    --export-scope-pt: var(--space-3);
+    --export-segmented-px: var(--space-3);
+  }
+
+  .export-tabs-bar {
+    padding: var(--space-1) var(--export-px) 0;
+    background-color: var(--ui-surface);
+    border-bottom: var(--border-hairline) solid var(--ui-line);
+  }
+
+  .export-tabs,
+  .export-scope-tabs {
+    --segmented-btn-px: var(--export-segmented-px);
+  }
+
+  .export-tabs {
+    width: 100%;
+    scroll-padding-inline: var(--space-4);
+    border-block-end: none;
+  }
+
+  .export-opt-group {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  .export-opt-label {
+    font-size: var(--fs-base);
+    font-weight: var(--fw-base);
+    color: var(--text-faint);
+  }
+
+  .export-scope-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    align-items: center;
+    padding: var(--export-scope-pt) var(--export-px) 0;
+    background-color: var(--ui-surface);
+  }
+
+  /* ==========================================================================
+     Content Body & Code Specification View
+     ========================================================================== */
+  .export-content-body {
+    padding: var(--export-body-pt) var(--export-px) var(--export-body-pb);
+  }
+
+  .export-meta-bar {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--ctrl-h);
+    margin-bottom: var(--space-3);
+  }
+
+  .export-meta-summary,
+  .export-meta-filename {
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    font-variant-numeric: tabular-nums lining-nums;
+    white-space: nowrap;
+  }
+
+  .export-meta-summary {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-muted);
+  }
+
+  .export-meta-filename {
+    flex-shrink: 0;
+    color: var(--text-faint);
+  }
+
+  .export-code-box {
+    width: 100%;
+    height: var(--export-stage-h);
+    padding: var(--space-4);
+    margin: 0;
+    overflow: hidden auto;
+    font-family: var(--font-mono);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-base);
+
+    /* Disable programming ligatures so exported CSS/JSON syntax reads literally */
+    font-feature-settings: normal;
+    font-variant-ligatures: none;
+    font-variant-numeric: tabular-nums;
+    line-height: var(--lh-base);
+    color: var(--text-main);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    cursor: text;
+    background-color: var(--ui-bg);
+    border-radius: var(--radius);
+  }
+
+  .export-code-box code {
+    display: block;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+    white-space: inherit;
+  }
+
+  /* ==========================================================================
+     Responsive Breakpoints & High Contrast
+     ========================================================================== */
+  @media (width <= 600px) {
+    .export-modal {
+      --export-stage-h: 15.5rem;
+      --export-px: var(--space-4);
+      --export-body-pt: var(--space-3);
+      --export-body-pb: var(--space-4);
+      --export-segmented-px: var(--space-2);
+    }
+
+    .export-scope-bar {
+      gap: var(--space-2);
+    }
+
+    .export-scope-label {
+      width: 100%;
+    }
+
+    .export-meta-bar {
+      flex-wrap: wrap;
+      gap: var(--space-1) var(--space-3);
+      min-height: 0;
+      margin-bottom: var(--space-2);
+    }
+
+    .export-code-box {
+      padding: var(--space-3);
+    }
+  }
+
+  @media (width <= 360px) {
+    .export-modal {
+      --export-px: var(--space-3);
+      --export-scope-pt: var(--space-2);
+      --export-body-pb: var(--space-3);
+    }
+  }
+
+  @media (height <= 450px) {
+    .export-modal {
+      --export-stage-h: 8.5rem;
+      --export-px: var(--space-4);
+      --export-scope-pt: var(--space-2);
+      --export-body-pt: var(--space-2);
+      --export-body-pb: var(--space-3);
+    }
+
+    .export-meta-bar {
+      min-height: 0;
+      margin-bottom: var(--space-2);
+    }
+
+    .export-code-box {
+      min-height: 6.5rem;
+      padding: var(--space-2) var(--space-3);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .export-tabs-bar {
+      border-bottom: var(--border-hairline) solid ButtonText;
+    }
+  }
+}

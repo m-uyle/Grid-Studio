@@ -1,0 +1,13 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer components {
+  .ui-rename-input {
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--ctrl-h);
+    padding: 0;
+  }
+}

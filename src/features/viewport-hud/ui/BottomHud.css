@@ -1,0 +1,43 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer features {
+  .cad-floating-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-hud);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--hud-pad);
+    pointer-events: none;
+  }
+
+  .cad-floating-row {
+    min-inline-size: 0;
+  }
+
+  .cad-floating-row.is-family {
+    justify-content: flex-end;
+  }
+
+  @media (width <= 1024px) {
+    .cad-floating-row {
+      flex-wrap: wrap-reverse;
+    }
+  }
+
+  @media (width <= 768px), (height <= 450px) {
+    .cad-floating-overlay {
+      padding: var(--space-2);
+    }
+  }
+
+  @media (width <= 360px) {
+    .cad-floating-row {
+      gap: var(--space-1);
+    }
+  }
+}

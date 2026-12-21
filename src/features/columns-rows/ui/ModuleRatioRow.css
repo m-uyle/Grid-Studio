@@ -1,0 +1,38 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer features {
+  .grid-module-row {
+    block-size: var(--ctrl-h);
+  }
+
+  .grid-module-controls {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  .grid-module-ratio {
+    display: inline-flex;
+    gap: var(--space-1);
+    align-items: baseline;
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-base);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--lh-tight);
+    color: var(--text-faint);
+    white-space: nowrap;
+
+    @supports (user-select: none) {
+      user-select: none;
+    }
+  }
+
+  .grid-module-canon {
+    color: var(--text-muted);
+  }
+}

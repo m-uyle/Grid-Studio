@@ -1,0 +1,104 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer widgets {
+  .cad-canvas-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+    overflow: hidden;
+    touch-action: none;
+    background-color: var(--ui-surface);
+    border: none;
+  }
+
+  .cad-stage-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    inline-size: 100%;
+    min-block-size: 0;
+    overflow: hidden;
+  }
+
+  .cad-shadow-layer,
+  .cad-family-metrics-overlay {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .cad-shadow-layer {
+    contain: layout style;
+  }
+
+  .cad-shadow-stage {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 0;
+    block-size: 0;
+    transform: translate3d(var(--vp-tx, 0), var(--vp-ty, 0), 0);
+    will-change: transform;
+  }
+
+  .cad-artboard-shadow {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: calc(var(--shadow-w, 0px) * var(--vp-scale, 1));
+    block-size: calc(var(--shadow-h, 0px) * var(--vp-scale, 1));
+    contain: layout style;
+    pointer-events: none;
+    background-color: transparent;
+    box-shadow: var(--shadow-artboard);
+    transform: translate3d(
+      calc(var(--shadow-x, 0px) * var(--vp-scale, 1)),
+      calc(var(--shadow-y, 0px) * var(--vp-scale, 1)),
+      0
+    );
+  }
+
+  .cad-svg-canvas {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    cursor: default;
+  }
+
+  .cad-svg-canvas.is-space-pan {
+    cursor: grab;
+  }
+
+  .cad-svg-canvas.is-panning {
+    cursor: grabbing;
+  }
+
+  .cad-drag-drop-curtain {
+    position: absolute;
+    inset: var(--space-3);
+    z-index: var(--z-curtain);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    background: var(--ui-scrim);
+    border-radius: var(--radius-panel);
+  }
+
+  .cad-drag-drop-card {
+    padding: var(--space-3) var(--space-5);
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-base);
+    color: var(--ui-solid-text);
+    background: var(--ui-solid);
+    border-radius: var(--radius);
+  }
+}

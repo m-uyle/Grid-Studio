@@ -1,0 +1,273 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+/* biome-ignore lint/suspicious/useBaseline: Typed custom properties for compositor-driven scroll fade masks */
+@property --dropdown-fade-top {
+  syntax: "<length>";
+  inherits: false;
+  /* stylelint-disable-next-line length-zero-no-unit */
+  initial-value: 0px;
+}
+
+/* biome-ignore lint/suspicious/useBaseline: Typed custom properties for compositor-driven scroll fade masks */
+@property --dropdown-fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  /* stylelint-disable-next-line length-zero-no-unit */
+  initial-value: 0px;
+}
+
+@layer components {
+  .ui-dropdown-menu {
+    /* Synced with FALLBACK_MIN_WIDTH_REM / FALLBACK_MAX_HEIGHT_REM in use-select-fallback-position.ts */
+    --dropdown-min-w: 11rem;
+    --dropdown-max-h: 20rem;
+
+    position: fixed;
+    z-index: var(--z-dropdown);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: var(--dropdown-min-w);
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    color: inherit;
+    pointer-events: auto;
+    outline: none;
+    background-color: var(--ui-surface);
+    border: none;
+    border-radius: var(--radius);
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-0-5)));
+    transition-timing-function: var(--ease-out);
+    transition-duration: var(--dur-fast);
+    transition-property: opacity, transform;
+  }
+
+  @supports (transition-behavior: allow-discrete) {
+    .ui-dropdown-menu {
+      transition-property: opacity, transform, display, overlay;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  @supports (position-area: block-end span-inline-end) {
+    .ui-dropdown-menu[data-anchored="true"] {
+      inset: auto;
+      min-inline-size: max(var(--dropdown-min-w), anchor-size(width));
+      max-block-size: min(var(--dropdown-max-h), calc(100dvh - var(--space-6)));
+      margin-block: var(--space-1);
+      position-area: block-end span-inline-end;
+      position-try-fallbacks:
+        flip-block,
+        flip-inline,
+        flip-block flip-inline;
+    }
+  }
+
+  .ui-dropdown-menu.is-open {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* biome-ignore lint/suspicious/useBaseline: Progressive enhancement for native Top Layer popover with .is-open fallback */
+  @supports selector(:popover-open) {
+    /* biome-ignore lint/suspicious/useBaseline: Gated by @supports selector(:popover-open) */
+    .ui-dropdown-menu:popover-open {
+      opacity: 1;
+      transform: translateY(0);
+
+      /* biome-ignore lint/suspicious/useBaseline: Progressive enhancement for entry animation from display:none */
+      @starting-style {
+        opacity: 0;
+        transform: translateY(calc(-1 * var(--space-0-5)));
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-dropdown-menu,
+    .ui-dropdown-menu.is-open {
+      transform: none;
+    }
+
+    /* biome-ignore lint/suspicious/useBaseline: Gated by @supports selector(:popover-open) */
+    @supports selector(:popover-open) {
+      /* biome-ignore lint/suspicious/useBaseline: Gated by @supports selector(:popover-open) */
+      .ui-dropdown-menu:popover-open {
+        transform: none;
+      }
+    }
+  }
+
+  .ui-dropdown-scroll {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    inline-size: 100%;
+    min-block-size: 0;
+    padding: var(--ctrl-inset);
+    overflow: hidden auto;
+    scroll-padding-block: var(--space-3);
+
+    /* biome-ignore lint/suspicious/useBaseline: Progressive enhancement with ::-webkit-scrollbar fallback */
+    scrollbar-color: var(--ui-scrollbar) transparent;
+
+    /* biome-ignore lint/suspicious/useBaseline: Progressive enhancement with ::-webkit-scrollbar fallback */
+    scrollbar-width: thin;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @keyframes ui-dropdown-reveal-top {
+      to {
+        --dropdown-fade-top: var(--space-4);
+      }
+    }
+
+    @keyframes ui-dropdown-hide-bottom {
+      from {
+        --dropdown-fade-bottom: var(--space-4);
+      }
+    }
+
+    .ui-dropdown-scroll {
+      mask-image:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to bottom, black, transparent) 0 0 / 100%
+        var(--dropdown-fade-top) no-repeat no-clip,
+        linear-gradient(to bottom, transparent, black) 0 100% / 100%
+        var(--dropdown-fade-bottom) no-repeat no-clip;
+      animation:
+        ui-dropdown-reveal-top linear both,
+        ui-dropdown-hide-bottom linear both;
+      animation-timeline: scroll(self block);
+      animation-range:
+        0 var(--space-4),
+        calc(100% - var(--space-4)) 100%;
+    }
+  }
+
+  /* biome-ignore lint/suspicious/useBaseline: Fallback scroll edge mask when scroll-driven animations are unsupported */
+  @supports not (animation-timeline: scroll()) {
+    .ui-dropdown-scroll.fade-top {
+      mask-image: var(--mask-fade-top);
+    }
+
+    .ui-dropdown-scroll.fade-bottom {
+      mask-image: var(--mask-fade-bottom);
+    }
+
+    .ui-dropdown-scroll.fade-top.fade-bottom {
+      mask-image: var(--mask-fade-vertical);
+    }
+  }
+
+  .ui-dropdown-scroll::-webkit-scrollbar {
+    width: var(--space-1);
+  }
+
+  .ui-dropdown-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .ui-dropdown-scroll::-webkit-scrollbar-thumb {
+    background: var(--ui-scrollbar);
+    border-radius: var(--radius);
+  }
+
+  .ui-dropdown-group-header {
+    padding-block: var(--space-1);
+    padding-inline: var(--space-2);
+    font-size: var(--fs-micro);
+    font-weight: var(--fw-base);
+    line-height: var(--lh-micro);
+    color: var(--text-faint);
+
+    /* biome-ignore lint/suspicious/useBaseline: Standard non-selectable UI label */
+    user-select: none;
+  }
+
+  .ui-dropdown-group:not(:first-child) {
+    padding-block-start: var(--space-1);
+    margin-block-start: var(--space-1);
+    border-block-start: var(--border-hairline) solid var(--ui-line);
+  }
+
+  .ui-dropdown-item {
+    box-sizing: border-box;
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: space-between;
+    inline-size: 100%;
+    block-size: var(--ctrl-h);
+    min-block-size: var(--ctrl-h);
+    padding-block: 0;
+    padding-inline: var(--space-2);
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-base);
+    color: var(--text-main);
+    text-align: start;
+    cursor: pointer;
+
+    /* biome-ignore lint/suspicious/useBaseline: Standard non-selectable menu item */
+    user-select: none;
+    outline: none;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-inner);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .ui-dropdown-item:hover,
+  .ui-dropdown-item.is-highlighted {
+    color: var(--text-main);
+    background-color: var(--ui-hover);
+  }
+
+  .ui-dropdown-item:active:not(
+    :disabled,
+    .is-disabled,
+    [aria-disabled="true"]
+  ) {
+    color: var(--text-main);
+    background-color: var(--ui-active);
+  }
+
+  .ui-dropdown-item.is-selected {
+    color: var(--text-main);
+    background-color: var(--ui-bg);
+  }
+
+  .ui-dropdown-item.is-selected:hover,
+  .ui-dropdown-item.is-selected.is-highlighted {
+    background-color: var(--ui-hover);
+  }
+
+  .ui-dropdown-item:disabled,
+  .ui-dropdown-item.is-disabled,
+  .ui-dropdown-item[aria-disabled="true"] {
+    pointer-events: none;
+    cursor: not-allowed;
+    opacity: var(--opacity-disabled);
+  }
+
+  .ui-dropdown-item-check {
+    color: var(--text-main);
+  }
+
+  @media (forced-colors: active) {
+    .ui-dropdown-menu {
+      border: var(--border-hairline) solid ButtonText;
+    }
+
+    .ui-dropdown-item.is-selected {
+      color: HighlightText;
+      background-color: Highlight;
+      border: var(--border-focus) solid Highlight;
+    }
+  }
+}

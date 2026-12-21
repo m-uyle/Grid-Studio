@@ -1,0 +1,90 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer components {
+  .panel-heading-toggle {
+    display: inline-flex;
+    gap: var(--space-1);
+    align-items: center;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-block-size: var(--ctrl-h-sm);
+    padding-block: var(--space-0-5);
+    padding-inline: var(--space-1);
+    font: inherit;
+    line-height: inherit;
+    color: inherit;
+    text-align: start;
+    letter-spacing: inherit;
+    cursor: pointer;
+    background-color: transparent;
+    border: none;
+    border-radius: var(--radius-inner);
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  @media (pointer: coarse) {
+    .panel-heading-toggle {
+      min-block-size: var(--ctrl-h);
+    }
+  }
+
+  @supports (user-select: none) {
+    .panel-heading-toggle {
+      user-select: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel-heading-toggle {
+      transition: none;
+    }
+  }
+
+  .panel-heading-toggle:hover:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--ui-hover);
+  }
+
+  .panel-heading-toggle:active:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--ui-active);
+  }
+
+  .panel-heading-toggle:focus-visible {
+    outline: var(--border-focus) solid var(--ui-focus);
+    outline-offset: var(--outline-offset);
+  }
+
+  .panel-heading-toggle:is(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+    opacity: var(--opacity-disabled);
+  }
+
+  .panel-heading-status {
+    font-size: var(--fs-base);
+    color: var(--text-faint);
+    letter-spacing: var(--ls-body);
+  }
+
+  .panel-heading-toggle.is-active .panel-heading-status {
+    color: var(--text-muted);
+  }
+
+  @media (forced-colors: active) {
+    .panel-heading-toggle {
+      border: var(--border-hairline) solid transparent;
+    }
+
+    .panel-heading-toggle:focus-visible {
+      outline: var(--border-focus) solid Highlight;
+    }
+
+    .panel-heading-toggle:is(:disabled, [aria-disabled="true"]) {
+      color: GrayText;
+      opacity: 1;
+    }
+  }
+}

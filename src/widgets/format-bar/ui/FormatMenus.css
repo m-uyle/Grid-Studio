@@ -1,0 +1,87 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer widgets {
+  .ui-dropdown-menu.format-add-menu,
+  .ui-dropdown-menu.format-all-menu {
+    inline-size: var(--w-format-menu);
+  }
+
+  .format-all-wrap {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    block-size: var(--ctrl-h);
+  }
+
+  .ui-btn.format-all-btn {
+    flex: 0 0 auto;
+    min-inline-size: 0;
+    block-size: var(--ctrl-h);
+    padding-block: 0;
+    padding-inline: var(--space-2);
+    white-space: nowrap;
+  }
+
+  .format-all-btn .ui-btn-label {
+    gap: var(--space-2);
+  }
+
+  .format-all-btn .format-all-chevron {
+    inline-size: var(--icon-xs);
+    block-size: var(--icon-xs);
+    color: var(--text-faint);
+    transition: transform var(--dur-mid) var(--ease-out);
+  }
+
+  .format-all-btn.is-open .format-all-chevron {
+    transform: rotate(180deg);
+  }
+
+  .format-all-menu-row {
+    display: flex;
+    gap: var(--space-0-5);
+    align-items: center;
+    border-radius: var(--radius-inner);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .format-all-menu-row:hover,
+  .format-all-menu-row.is-selected {
+    background-color: var(--ui-bg);
+  }
+
+  .format-all-menu-row.is-selected:hover {
+    background-color: var(--ui-hover);
+  }
+
+  .ui-dropdown-item.format-all-menu-option {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    background: transparent;
+  }
+
+  .ui-dropdown-item.format-all-menu-option:hover,
+  .ui-dropdown-item.format-all-menu-option.is-selected,
+  .ui-dropdown-item.format-all-menu-option.is-selected:hover {
+    background-color: transparent;
+  }
+
+  .format-all-menu-item-meta {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: flex-end;
+    margin-inline-start: auto;
+    white-space: nowrap;
+  }
+
+  .format-all-menu-remove {
+    margin-inline-end: var(--space-1);
+    color: var(--text-faint);
+    border-radius: var(--radius-inner);
+  }
+}

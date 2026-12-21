@@ -1,0 +1,249 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer components {
+  /* ==========================================================================
+     Native <dialog> Modal Component with Top Layer & Discrete Transitions
+     ========================================================================== */
+
+  dialog.ui-modal {
+    --modal-viewport-h: 100vh;
+    --modal-max-h: calc(0.88 * var(--modal-viewport-h));
+    --modal-scale-enter: 0.98;
+    --modal-width: min(40rem, 92vw);
+
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: var(--modal-width);
+    max-width: 100%;
+    max-height: var(--modal-max-h);
+    padding: 0;
+    margin: auto;
+    overflow: hidden;
+    color: inherit;
+    background-color: var(--ui-surface);
+    border: none;
+    border-radius: var(--radius-panel);
+    opacity: 0;
+    transition-timing-function: var(--ease-out);
+    transition-duration: var(--dur-mid);
+    transition-property: opacity, transform, display, overlay;
+
+    /* biome-ignore lint/suspicious/useBaseline: progressive enhancement for top-layer discrete transitions */
+    transition-behavior: allow-discrete;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: scale(var(--modal-scale-enter)) translateY(var(--space-1));
+    }
+  }
+
+  @supports (height: 100dvh) {
+    dialog.ui-modal {
+      --modal-viewport-h: 100dvh;
+    }
+  }
+
+  dialog.ui-modal:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog.ui-modal::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: var(--ui-overlay);
+    opacity: 0;
+
+    /* biome-ignore lint/suspicious/useBaseline: progressive enhancement backdrop blur */
+    backdrop-filter: blur(var(--blur-overlay));
+    transition-timing-function: var(--ease-out);
+    transition-duration: var(--dur-mid);
+    transition-property: opacity, display, overlay;
+
+    /* biome-ignore lint/suspicious/useBaseline: progressive enhancement for backdrop discrete transitions */
+    transition-behavior: allow-discrete;
+  }
+
+  dialog.ui-modal[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  dialog.ui-modal[open]:not([data-closing]) {
+    opacity: 1;
+
+    /* biome-ignore lint/suspicious/useBaseline: progressive enhancement entry animation */
+    @starting-style {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: scale(1) translateY(0);
+
+      /* biome-ignore lint/suspicious/useBaseline: progressive enhancement entry transform */
+      @starting-style {
+        transform: scale(var(--modal-scale-enter)) translateY(var(--space-1));
+      }
+    }
+  }
+
+  dialog.ui-modal[open]:not([data-closing])::backdrop {
+    opacity: 1;
+
+    /* biome-ignore lint/suspicious/useBaseline: progressive enhancement backdrop entry animation */
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  /* purgecss start ignore */
+  .ui-modal.ui-modal-sm {
+    --modal-width: min(27rem, 90vw);
+  }
+
+  .ui-modal.ui-modal-sm.ui-modal-compact {
+    --modal-width: min(21.5rem, 90vw);
+  }
+
+  .ui-modal.ui-modal-md {
+    --modal-width: min(40rem, 92vw);
+  }
+
+  .ui-modal.ui-modal-lg {
+    --modal-width: min(57.5rem, 94vw);
+  }
+
+  /* purgecss end ignore */
+
+  @media (prefers-reduced-motion: reduce) {
+    dialog.ui-modal {
+      transition-duration: var(--dur-fast);
+    }
+  }
+
+  .ui-modal-header {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-6);
+    background-color: var(--ui-surface);
+    border-bottom: var(--border-hairline) solid var(--ui-line);
+  }
+
+  .ui-modal-title {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-base);
+    line-height: var(--lh-snug);
+    color: var(--text-main);
+    letter-spacing: var(--ls-heading);
+    white-space: nowrap;
+  }
+
+  .ui-modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden auto;
+
+    /* biome-ignore lint/suspicious/useBaseline: progressive enhancement thin scrollbar */
+    scrollbar-color: var(--ui-scrollbar) transparent;
+
+    /* biome-ignore lint/suspicious/useBaseline: progressive enhancement thin scrollbar */
+    scrollbar-width: thin;
+    background-color: var(--ui-surface);
+  }
+
+  .ui-modal-footer {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: flex-end;
+    padding: var(--space-4) var(--space-6);
+    background-color: var(--ui-surface);
+    border-top: var(--border-hairline) solid var(--ui-line);
+  }
+
+  .ui-modal.ui-modal-compact .ui-modal-header {
+    padding: var(--space-5) var(--space-5) var(--space-2);
+    border-bottom: none;
+  }
+
+  .ui-modal.ui-modal-seamless-header .ui-modal-header {
+    padding-bottom: var(--space-2);
+    border-bottom: none;
+  }
+
+  .ui-modal.ui-modal-compact .ui-modal-footer {
+    padding: var(--space-4) var(--space-5) var(--space-5);
+    border-top: none;
+  }
+
+  @media (width <= 600px) {
+    .ui-modal-header {
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .ui-modal-footer {
+      padding: var(--space-3) var(--space-4);
+    }
+  }
+
+  @media (width <= 360px) {
+    .ui-modal.ui-modal-sm,
+    .ui-modal.ui-modal-md,
+    .ui-modal.ui-modal-lg {
+      --modal-width: calc(100vw - var(--space-4));
+    }
+  }
+
+  @media (height <= 450px) {
+    dialog.ui-modal {
+      --modal-max-h: calc(var(--modal-viewport-h) - var(--space-4));
+    }
+
+    .ui-modal-header,
+    .ui-modal-footer {
+      padding: var(--space-2) var(--space-4);
+    }
+
+    .ui-modal.ui-modal-seamless-header .ui-modal-header {
+      padding-bottom: var(--space-1);
+    }
+  }
+
+  .ui-modal-text {
+    padding: 0 var(--space-5);
+    margin: 0;
+    font-size: var(--fs-base);
+    line-height: var(--lh-base);
+    color: var(--text-muted);
+  }
+
+  @supports (text-wrap: pretty) {
+    .ui-modal-text {
+      text-wrap: pretty;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ui-modal {
+      border: var(--border-hairline) solid ButtonText;
+    }
+
+    .ui-modal-header {
+      border-bottom: var(--border-hairline) solid ButtonText;
+    }
+
+    .ui-modal-footer {
+      border-top: var(--border-hairline) solid ButtonText;
+    }
+  }
+}

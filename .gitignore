@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Editor & OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Local docs, scripts & quality-tool configs (kept local, excluded from GitHub)
+WEB_DEV/
+start.bat
+ARCHITECTURE.md
+DESIGN-SYSTEM.md
+biome.jsonc
+stylelint.config.mjs
+steiger.config.mjs
+.dependency-cruiser.cjs
+knip.json
+.oxfmtrc.json
+.oxlintrc.json
+icon-concepts/

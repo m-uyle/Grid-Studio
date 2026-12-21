@@ -1,0 +1,55 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer components {
+  .ui-btn.preset-action-btn {
+    --btn-fg: var(--row-action-fg, var(--text-main));
+    --btn-fg-hover: var(--btn-fg);
+    --btn-bg: transparent;
+    --btn-bg-hover: var(--btn-bg);
+    --btn-bg-active: var(--btn-bg);
+
+    position: relative;
+    flex: 0 0 auto;
+    justify-content: flex-end;
+    inline-size: var(--icon-md);
+    min-inline-size: var(--icon-md);
+    padding: 0;
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      opacity var(--dur-fast) var(--ease-out);
+
+    &::after {
+      position: absolute;
+      inset-block: 0;
+      inset-inline: calc(-1 * var(--space-2));
+      content: "";
+    }
+
+    &.is-delete {
+      --btn-fg-hover: var(--text-danger);
+
+      & .ui-btn-icon svg {
+        inline-size: var(--icon-xs);
+        block-size: var(--icon-xs);
+      }
+
+      &:focus-visible:not(:disabled, [aria-disabled="true"]) {
+        color: var(--text-danger);
+      }
+    }
+
+    &:is(:disabled, [aria-disabled="true"]) {
+      color: var(--text-faint);
+      opacity: var(--opacity-disabled-subtle);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-btn.preset-action-btn {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,81 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer widgets {
+  .cad-artboard-canvas {
+    shape-rendering: geometricprecision;
+  }
+
+  .cad-artboard-root.is-auto-diff {
+    isolation: isolate;
+  }
+
+  .cad-artboard-root.is-auto-diff .cad-guides-layer {
+    mix-blend-mode: difference;
+  }
+
+  .cad-family-dims {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cad-path-modules {
+    fill: var(--text-muted);
+    fill-opacity: var(--opacity-module-fill);
+    shape-rendering: geometricprecision;
+  }
+
+  .cad-path-baselines,
+  .cad-path-columns,
+  .cad-path-rows {
+    fill: none;
+    stroke-width: var(--border-hairline);
+    stroke-linecap: butt;
+    stroke-linejoin: miter;
+    vector-effect: non-scaling-stroke;
+    shape-rendering: geometricprecision;
+  }
+
+  .cad-path-baselines {
+    stroke: var(--guide-base);
+    stroke-opacity: var(--opacity-subtle);
+  }
+
+  .cad-path-columns {
+    stroke: var(--guide-col);
+    stroke-opacity: var(--opacity-soft);
+  }
+
+  .cad-path-rows {
+    stroke: var(--guide-row);
+    stroke-opacity: var(--opacity-soft);
+  }
+
+  .cad-spine-line {
+    stroke: var(--text-muted);
+    stroke-opacity: var(--opacity-disabled);
+    stroke-width: var(--border-hairline);
+    stroke-dasharray: 4 4;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .cad-artboard-interactive {
+    cursor: pointer;
+  }
+
+  .cad-artboard-interactive:hover .cad-family-frame:not(.is-active) {
+    stroke: var(--text-muted);
+    stroke-opacity: var(--opacity-muted);
+  }
+
+  .cad-artboard-interactive:focus-visible {
+    outline: none;
+  }
+
+  .cad-artboard-interactive:focus-visible .cad-family-frame {
+    stroke: var(--ui-solid);
+    stroke-opacity: 1;
+    stroke-width: var(--border-focus);
+  }
+}

@@ -1,0 +1,31 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer components {
+  .ui-empty-state {
+    --empty-state-icon-size: calc(var(--space-7) + var(--space-4));
+  }
+
+  .ui-empty-state-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--empty-state-icon-size);
+    height: var(--empty-state-icon-size);
+    margin-block-end: var(--space-3);
+    color: var(--text-muted);
+    background-color: var(--ui-bg);
+    border-radius: var(--radius-pill);
+  }
+
+  .ui-empty-state-icon > svg {
+    flex-shrink: 0;
+  }
+
+  .ui-empty-state-action {
+    margin-block-start: var(--space-4);
+  }
+}

@@ -1,0 +1,87 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer components {
+  /* Optional parent-scoped rhythm tokens: --panel-gap, --panel-pad-y */
+  .panel-block {
+    --panel-block-gap: var(--panel-gap, var(--space-2));
+    --panel-block-pad-y: var(--panel-pad-y, var(--space-4));
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--panel-block-gap);
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding-block: var(--panel-block-pad-y);
+    padding-inline: var(--panel-corner-pad);
+
+    &:where(:first-child) {
+      padding-block-start: var(--panel-block-gap);
+    }
+
+    &:where(:has(~ .panel-block)) {
+      border-block-end: var(--border-divider) solid var(--ui-line);
+    }
+  }
+
+  .panel-heading {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: var(--ctrl-h-sm);
+    line-height: var(--lh-tight);
+  }
+
+  .panel-heading-label {
+    min-inline-size: 0;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-base);
+    line-height: var(--lh-tight);
+    color: var(--text-main);
+    letter-spacing: var(--ls-heading);
+    overflow-wrap: break-word;
+
+    &:has(> .panel-heading-toggle) {
+      margin-inline-start: calc(-1 * var(--space-1));
+    }
+  }
+
+  @supports (user-select: none) {
+    .panel-heading,
+    .panel-heading-label {
+      user-select: none;
+    }
+  }
+
+  @supports (text-wrap: balance) {
+    .panel-heading-label {
+      text-wrap: balance;
+    }
+  }
+
+  .panel-heading-actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--space-1);
+    align-items: center;
+    margin-inline-end: calc(-1 * var(--space-1));
+  }
+
+  .panel-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--panel-block-gap);
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  @media (forced-colors: active) {
+    .panel-block:where(:not(:last-child)) {
+      border-block-end: var(--border-hairline) solid ButtonText;
+    }
+  }
+}

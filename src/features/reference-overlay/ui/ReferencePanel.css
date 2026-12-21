@@ -1,0 +1,171 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer features {
+  .reference-file-input {
+    display: none;
+  }
+
+  .reference-empty-heading-btn {
+    --bleed-inset: calc(-1 * var(--space-1)) calc(-1 * var(--space-2));
+
+    box-sizing: border-box;
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: space-between;
+    inline-size: 100%;
+    min-block-size: var(--ctrl-h-sm);
+    padding: 0;
+    margin: 0;
+    color: var(--text-muted);
+    text-align: start;
+    cursor: pointer;
+    outline: none;
+    background-color: transparent;
+    border: none;
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      opacity var(--dur-fast) var(--ease-out);
+  }
+
+  @supports (user-select: none) {
+    .reference-empty-heading-btn,
+    .reference-icon-btn {
+      user-select: none;
+    }
+  }
+
+  .reference-empty-heading-label {
+    font-family: var(--font-sans);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-base);
+    line-height: var(--lh-snug);
+    color: var(--text-main);
+    letter-spacing: var(--ls-heading);
+    white-space: nowrap;
+  }
+
+  .reference-empty-heading-btn:hover:not(:disabled) {
+    color: var(--text-main);
+  }
+
+  .reference-empty-heading-btn:hover:not(:disabled)::before {
+    background-color: var(--ui-hover);
+  }
+
+  .reference-empty-heading-btn:active:not(:disabled)::before {
+    background-color: var(--ui-active);
+  }
+
+  .reference-empty-heading-btn:focus-visible::before {
+    background-color: var(--ui-hover);
+    box-shadow: inset 0 0 0 var(--border-hairline) var(--ui-focus);
+  }
+
+  .reference-empty-heading-btn svg {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .reference-controls-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sb-gap-tight, var(--space-1));
+    inline-size: 100%;
+  }
+
+  .reference-file-row {
+    block-size: var(--ctrl-h);
+  }
+
+  .reference-file-name {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-base);
+    line-height: var(--lh-snug);
+    color: var(--text-main);
+    white-space: nowrap;
+  }
+
+  .reference-file-actions {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: var(--space-1);
+    align-items: center;
+  }
+
+  .reference-icon-btn {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--icon-md);
+    block-size: var(--ctrl-h);
+    padding: 0;
+    color: var(--text-muted);
+    cursor: pointer;
+    outline: none;
+    background-color: transparent;
+    border: none;
+    border-radius: var(--radius-inner);
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .reference-icon-btn::after {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc(-1 * var(--space-0-5));
+    content: "";
+  }
+
+  .reference-icon-btn:hover:not(:disabled),
+  .reference-icon-btn:active:not(:disabled),
+  .reference-icon-btn:focus-visible {
+    color: var(--text-main);
+  }
+
+  .reference-icon-btn.is-delete:hover:not(:disabled),
+  .reference-icon-btn.is-delete:active:not(:disabled),
+  .reference-icon-btn.is-delete:focus-visible {
+    color: var(--text-danger);
+  }
+
+  .reference-icon-btn svg {
+    display: block;
+  }
+
+  .reference-empty-heading-btn:disabled,
+  .reference-icon-btn:disabled {
+    cursor: not-allowed;
+    opacity: var(--opacity-disabled);
+  }
+
+  .reference-empty-heading-btn[aria-busy="true"],
+  .reference-icon-btn[aria-busy="true"] {
+    cursor: progress;
+    opacity: var(--opacity-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reference-empty-heading-btn,
+    .reference-icon-btn {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .reference-empty-heading-btn:focus-visible::before {
+      outline: var(--border-hairline) solid Highlight;
+      box-shadow: none;
+    }
+  }
+}

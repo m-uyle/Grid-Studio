@@ -1,0 +1,110 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer components {
+  .ui-select {
+    box-sizing: border-box;
+    display: inline-flex;
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .ui-select-trigger {
+    --select-trigger-bg-hover: var(--ui-hover);
+    --select-trigger-bg-active: var(--ui-active);
+    --select-trigger-focus-outline: var(--border-hairline) solid var(--ui-focus);
+    --select-trigger-focus-offset: calc(-1 * var(--border-hairline));
+    --select-chevron-color: var(--text-faint);
+    --select-chevron-dur: var(--dur-mid);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: space-between;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--ctrl-h);
+    padding-block: 0;
+    padding-inline: var(--ctrl-pad-x, var(--space-2));
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-base);
+    color: var(--text-main);
+    text-align: start;
+    cursor: pointer;
+
+    /* biome-ignore lint/suspicious/useBaseline: Standard non-selectable trigger label */
+    user-select: none;
+    outline: none;
+    background-color: transparent;
+    border: none;
+    border-radius: var(--radius);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .ui-select-trigger:hover:not(:disabled) {
+    background-color: var(--select-trigger-bg-hover);
+  }
+
+  .ui-select-trigger:active:not(:disabled),
+  .ui-select-trigger[aria-expanded="true"] {
+    background-color: var(--select-trigger-bg-active);
+  }
+
+  .ui-select-trigger:focus-visible {
+    outline: var(--select-trigger-focus-outline);
+    outline-offset: var(--select-trigger-focus-offset);
+  }
+
+  .ui-select-trigger:disabled {
+    cursor: not-allowed;
+    background-color: transparent;
+    opacity: var(--opacity-disabled);
+  }
+
+  /* Optical left-axis alignment for borderless bleed dropdowns:
+     values sit flush with section headings; hover fill bleeds out via ::before */
+  .ui-select-trigger.ui-bleed-surface {
+    --select-trigger-bg-hover: transparent;
+    --select-trigger-bg-active: var(--select-trigger-bg-hover);
+    --select-trigger-focus-outline: none;
+    --select-chevron-color: var(--text-main);
+    --select-chevron-dur: var(--dur-fast);
+  }
+
+  .ui-select-trigger.ui-bleed-surface:hover:not(:disabled)::before {
+    background-color: var(--ui-hover);
+  }
+
+  .ui-select-trigger.ui-bleed-surface:active:not(:disabled)::before,
+  .ui-select-trigger.ui-bleed-surface[aria-expanded="true"]::before {
+    background-color: var(--ui-active);
+  }
+
+  .ui-select-trigger.ui-bleed-surface:focus-visible::before {
+    background-color: var(--ui-hover);
+    box-shadow: inset 0 0 0 var(--border-hairline) var(--ui-focus);
+  }
+
+  .ui-select-chevron {
+    color: var(--select-chevron-color);
+    transition:
+      rotate var(--select-chevron-dur) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .ui-select-trigger[aria-expanded="true"] .ui-select-chevron {
+    rotate: 180deg;
+  }
+
+  @media (forced-colors: active) {
+    .ui-select-trigger {
+      --outline-offset: calc(-1 * var(--border-focus));
+
+      border: var(--border-hairline) solid ButtonText;
+    }
+  }
+}

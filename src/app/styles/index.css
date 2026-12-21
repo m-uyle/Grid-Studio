@@ -1,0 +1,10 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+/* Layer order must precede all @import rules and be loaded first in main.tsx */
+@layer reset, tokens, entities, components, features, widgets, layout, a11y;
+
+@import "../../shared/styles/index.css";
+@import "./layout.css";

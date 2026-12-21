@@ -1,0 +1,12 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer features {
+  .format-control-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--panel-block-gap, var(--space-2));
+  }
+}

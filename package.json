@@ -1,0 +1,41 @@
+{
+  "name": "grid-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Parametric harmonic grid generator for design",
+  "type": "module",
+  "scripts": {
+    "audit:arch": "steiger src && depcruise src --config .dependency-cruiser.cjs",
+    "audit:css": "stylelint \"src/**/*.css\"",
+    "audit:dead": "knip",
+    "build": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit && vite build",
+    "check": "ultracite check",
+    "dev": "vite",
+    "fix": "ultracite fix",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit"
+  },
+  "dependencies": {
+    "dompurify": "^3.2.4",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.4",
+    "@feature-sliced/steiger-plugin": "^0.10.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "dependency-cruiser": "^18.9.1",
+    "knip": "^6.59.0",
+    "steiger": "^0.11.1",
+    "stylelint": "^17.16.0",
+    "stylelint-config-standard": "^40.0.0",
+    "stylelint-order": "^7.0.1",
+    "typescript": "^5.7.3",
+    "ultracite": "^8.3.0",
+    "vite": "^6.1.0"
+  }
+}

@@ -1,0 +1,14 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer components {
+  .ui-icon {
+    display: block;
+    flex-shrink: 0;
+    image-rendering: auto;
+    shape-rendering: geometricprecision;
+    text-rendering: geometricprecision;
+  }
+}

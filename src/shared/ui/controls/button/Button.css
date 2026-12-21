@@ -1,0 +1,189 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer components {
+  /* ==========================================================================
+     Base Button Component Primitive
+     ========================================================================== */
+
+  .ui-btn {
+    --btn-fg: var(--text-main);
+    --btn-fg-hover: var(--btn-fg);
+    --btn-bg: var(--ui-bg);
+    --btn-bg-hover: var(--ui-hover);
+    --btn-bg-active: var(--ui-active);
+
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-sans);
+    font-weight: var(--fw-base);
+    line-height: var(--lh-tight);
+    color: var(--btn-fg);
+    white-space: nowrap;
+    cursor: pointer;
+    background-color: var(--btn-bg);
+    border: none;
+    border-radius: var(--radius);
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  @supports (user-select: none) {
+    .ui-btn {
+      user-select: none;
+    }
+  }
+
+  /* purgecss start ignore */
+  .ui-btn.is-nested {
+    border-radius: var(--radius-inner);
+  }
+
+  /* Standard (md) */
+  .ui-btn.size-md {
+    min-inline-size: var(--ctrl-h);
+    block-size: var(--ctrl-h);
+    padding-block: 0;
+    padding-inline: var(--space-3);
+    font-size: var(--fs-base);
+  }
+
+  .ui-btn.size-md.icon-only {
+    inline-size: var(--ctrl-h);
+    padding: 0;
+  }
+
+  /* Compact (sm) & Micro (xs) */
+  .ui-btn.size-sm,
+  .ui-btn.size-xs {
+    min-inline-size: var(--ctrl-h-sm);
+    block-size: var(--ctrl-h-sm);
+    padding-block: 0;
+    padding-inline: var(--space-2);
+    font-size: var(--fs-micro);
+  }
+
+  .ui-btn.size-xs {
+    gap: var(--space-1);
+  }
+
+  .ui-btn.size-sm.icon-only,
+  .ui-btn.size-xs.icon-only {
+    inline-size: var(--ctrl-h-sm);
+    padding: 0;
+  }
+
+  /* Tonal (Borderless Secondary — uses base .ui-btn defaults) */
+
+  /* Solid */
+  .ui-btn.variant-solid {
+    --btn-fg: var(--ui-solid-text);
+    --btn-bg: var(--ui-solid);
+    --btn-bg-hover: var(--ui-solid-hover);
+    --btn-bg-active: var(--ui-solid-active);
+  }
+
+  /* Ghost */
+  .ui-btn.variant-ghost {
+    --btn-fg: var(--text-muted);
+    --btn-fg-hover: var(--text-main);
+    --btn-bg: transparent;
+    --btn-bg-hover: var(--ui-hover);
+    --btn-bg-active: var(--ui-active);
+  }
+
+  .ui-btn.variant-ghost.is-active {
+    --btn-fg: var(--text-main);
+  }
+
+  /* Ghost Danger */
+  .ui-btn.variant-ghost-danger {
+    --btn-fg: var(--text-danger);
+    --btn-bg: transparent;
+    --btn-bg-hover: var(--danger-subtle);
+    --btn-bg-active: var(--danger-subtle-hover);
+  }
+
+  /* Danger */
+  .ui-btn.variant-danger {
+    --btn-fg: var(--text-danger);
+    --btn-bg: var(--danger-subtle);
+    --btn-bg-hover: var(--danger-subtle-hover);
+    --btn-bg-active: var(--danger-subtle-active);
+  }
+
+  /* purgecss end ignore */
+
+  .ui-btn:hover:not(:disabled, [aria-disabled="true"]) {
+    color: var(--btn-fg-hover);
+    background-color: var(--btn-bg-hover);
+  }
+
+  .ui-btn:active:not(:disabled, [aria-disabled="true"]) {
+    color: var(--btn-fg-hover);
+    background-color: var(--btn-bg-active);
+  }
+
+  /* Focus & Disabled States */
+  .ui-btn:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
+
+  .ui-btn:focus-visible {
+    outline: var(--border-focus) solid var(--ui-focus);
+    outline-offset: var(--outline-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-btn {
+      transition: none;
+    }
+  }
+
+  .ui-btn:is(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+    opacity: var(--opacity-disabled);
+  }
+
+  .ui-btn-icon svg {
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
+  }
+
+  /* purgecss start ignore */
+  .ui-btn.size-xs .ui-btn-icon svg {
+    inline-size: var(--icon-xs);
+    block-size: var(--icon-xs);
+  }
+
+  /* purgecss end ignore */
+
+  .ui-btn-label {
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: 0;
+    overflow: hidden;
+    line-height: var(--lh-tight);
+  }
+
+  @media (forced-colors: active) {
+    .ui-btn {
+      border: var(--border-hairline) solid ButtonText;
+    }
+
+    /* purgecss ignore */
+    .ui-btn.variant-solid {
+      color: HighlightText;
+      background-color: Highlight;
+      border: var(--border-focus) solid Highlight;
+    }
+  }
+}

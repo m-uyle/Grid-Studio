@@ -1,0 +1,71 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer components {
+  .ui-skeleton {
+    box-sizing: border-box;
+    display: block;
+    inline-size: var(--skeleton-w, auto);
+    block-size: var(--skeleton-h, auto);
+    overflow: hidden;
+    background-color: var(--ui-surface);
+    border-radius: var(--skeleton-radius, var(--radius));
+  }
+
+  /* purgecss start ignore */
+  .ui-skeleton-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    inline-size: var(--skeleton-w, 100%);
+  }
+
+  .ui-skeleton[data-variant="circle"] {
+    aspect-ratio: 1;
+    border-radius: var(--skeleton-radius, var(--radius-pill));
+  }
+
+  .ui-skeleton[data-variant="text"] {
+    block-size: var(--skeleton-h, 1lh);
+    border-radius: var(--skeleton-radius, var(--radius-inner));
+  }
+
+  .ui-skeleton[data-variant="text"][data-line="last"] {
+    inline-size: var(--skeleton-last-line-w, 68%);
+  }
+
+  /* purgecss end ignore */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-skeleton {
+      background-image: linear-gradient(
+        110deg,
+        transparent 0%,
+        var(--ui-shimmer-highlight) 50%,
+        transparent 100%
+      );
+      background-size: 200% 100%;
+      animation: ui-skeleton-shimmer var(--dur-shimmer) linear infinite;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ui-skeleton {
+      forced-color-adjust: none;
+      background-color: graytext;
+      background-image: none;
+    }
+  }
+
+  @keyframes ui-skeleton-shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+
+    100% {
+      background-position: -200% 0;
+    }
+  }
+}

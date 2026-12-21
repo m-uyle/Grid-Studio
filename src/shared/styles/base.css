@@ -1,0 +1,320 @@
+@layer reset {
+  /**
+   * @license
+   * SPDX-License-Identifier: MIT
+   */
+
+  /* ============================================================================
+   DISCRETE INTEGER ROOT SCALING (percentage steps relative to 16px default)
+   Maps viewport widths to exact integer pixel root sizes:
+     < 1600px : 100.00% = 16px (base)
+     1600px+  : 106.25% = 17px
+     1920px+  : 112.50% = 18px (Full HD)
+     2400px+  : 118.75% = 19px (2K / QHD 2560px)
+     2880px+  : 125.00% = 20px
+     3440px+  : 137.50% = 22px (4K / Ultrawide)
+     4400px+  : 150.00% = 24px (5K+)
+   ============================================================================ */
+
+  /* ============================================================================
+   FONT METRIC OVERRIDE (Zero-CLS font-display: swap fallback for older engines)
+   ============================================================================ */
+  @font-face {
+    font-family: "Inter Tight Fallback";
+    src: local("Arial"), local("Helvetica"), local("Segoe UI");
+    font-display: swap;
+    font-weight: 100 900;
+    font-style: normal;
+    size-adjust: 102%;
+    ascent-override: 95%;
+    descent-override: 25%;
+    line-gap-override: 0%;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  h1,
+  h2,
+  h3,
+  p,
+  pre {
+    padding: 0;
+    margin: 0;
+  }
+
+  html {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    font-size: 100%;
+    font-weight: var(--fw-base);
+    line-height: var(--lh-base);
+    color: var(--text-main);
+    letter-spacing: var(--ls-body);
+    background-color: var(--ui-shell-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizelegibility;
+    font-synthesis: none;
+    font-optical-sizing: auto;
+    font-kerning: normal;
+    font-variant-ligatures: common-ligatures contextual;
+    font-variant-numeric: lining-nums;
+    -webkit-tap-highlight-color: transparent;
+    font-feature-settings:
+      "kern" 1,
+      "liga" 1,
+      "calt" 1,
+      "cv02" 1,
+      "cv03" 1,
+      "cv04" 1;
+  }
+
+  @supports (height: 100dvh) {
+    html {
+      height: 100dvh;
+    }
+  }
+
+  @supports (text-size-adjust: 100%) {
+    html {
+      text-size-adjust: 100%;
+    }
+  }
+
+  @supports (font-size-adjust: from-font) {
+    html {
+      font-size-adjust: from-font;
+    }
+  }
+
+  @media (width >= 1600px) {
+    html {
+      font-size: 106.25%;
+    }
+  }
+
+  @media (width >= 1920px) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+
+  @media (width >= 2400px) {
+    html {
+      font-size: 118.75%;
+    }
+  }
+
+  @media (width >= 2880px) {
+    html {
+      font-size: 125%;
+    }
+  }
+
+  @media (width >= 3440px) {
+    html {
+      font-size: 137.5%;
+    }
+  }
+
+  @media (width >= 4400px) {
+    html {
+      font-size: 150%;
+    }
+  }
+
+  body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-size: var(--fs-base);
+    font-weight: var(--fw-base);
+    line-height: var(--lh-base);
+    color: inherit;
+  }
+
+  #root {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* Core Web Vitals (CLS < 0.05): Media layout stabilization & zero shift */
+  img,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+
+  h1 {
+    font-size: var(--fs-h1);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-tight);
+    color: var(--text-main);
+  }
+
+  h2 {
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-snug);
+    color: var(--text-main);
+  }
+
+  h3 {
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-snug);
+    color: var(--text-main);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    background-clip: padding-box;
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: var(--opacity-disabled);
+  }
+
+  /* Clean focus on mouse click, crisp accessible outline for keyboard navigation */
+  button:focus:not(:focus-visible),
+  input:focus:not(:focus-visible),
+  select:focus:not(:focus-visible),
+  textarea:focus:not(:focus-visible),
+  [tabindex]:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: var(--border-focus) solid var(--ui-focus);
+    outline-offset: var(--outline-offset);
+  }
+
+  svg {
+    image-rendering: auto;
+    shape-rendering: geometricprecision;
+    text-rendering: geometricprecision;
+  }
+
+  /* Custom scrollbar styling with standard properties & gated WebKit fallbacks */
+  @supports (scrollbar-color: auto) {
+    * {
+      scrollbar-color: var(--ui-scrollbar) var(--scrollbar-track);
+      scrollbar-width: thin;
+    }
+  }
+
+  /* biome-ignore lint/suspicious/useBaseline: Fallback for browsers without scrollbar-color */
+  @supports not (scrollbar-color: auto) {
+    * {
+      scrollbar-width: auto;
+    }
+
+    *::-webkit-scrollbar {
+      width: var(--scrollbar-size);
+      height: var(--scrollbar-size);
+    }
+
+    *::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background-color: var(--ui-scrollbar);
+      border-radius: var(--radius-pill);
+    }
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    white-space: nowrap;
+    border: 0;
+    clip-path: inset(50%);
+  }
+}
+
+@layer a11y {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none;
+      animation: none;
+    }
+
+    button:active:not(:disabled) {
+      transform: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: var(--border-focus) solid Highlight;
+      outline-offset: var(--outline-offset);
+      box-shadow: none;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: var(--ls-heading);
+  }
+
+  @supports (text-wrap: balance) {
+    h1,
+    h2,
+    h3 {
+      text-wrap: balance;
+    }
+  }
+
+  @supports (text-wrap: pretty) {
+    p {
+      text-wrap: pretty;
+    }
+  }
+}

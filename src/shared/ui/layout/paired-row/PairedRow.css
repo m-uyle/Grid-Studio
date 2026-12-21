@@ -1,0 +1,23 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer components {
+  .panel-paired-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--icon-slot-w) minmax(0, 1fr);
+    gap: var(--paired-row-gap, var(--space-2));
+    place-items: center stretch;
+    inline-size: 100%;
+    min-inline-size: 0;
+
+    & > :where(:nth-child(2):not(:last-child)) {
+      place-self: center;
+    }
+
+    &:where(:has(> :nth-child(2):last-child)) > :where(:last-child) {
+      grid-column: 3;
+    }
+  }
+}

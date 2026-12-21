@@ -1,0 +1,38 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer components {
+  .ui-error-boundary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: calc(var(--space-6) * 8);
+    padding: var(--space-6);
+    color: var(--text-main);
+    background-color: var(--ui-bg);
+  }
+
+  .ui-error-boundary-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    inline-size: 100%;
+    max-inline-size: var(--w-feedback-md);
+    padding: var(--space-5);
+    background-color: var(--ui-surface);
+    border: none;
+    border-radius: var(--radius-panel);
+  }
+
+  .ui-error-boundary-detail {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    color: var(--text-faint);
+    overflow-wrap: anywhere;
+  }
+}

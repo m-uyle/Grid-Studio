@@ -1,0 +1,269 @@
+/**
+ * @license
+ * SPDX-License-Identifier: MIT
+ */
+
+@layer widgets {
+  /* Tab Strip: zero horizontal scroll, all tabs flex-shrink smoothly so every tab stays visible
+     and concave join fillets never clip or collide with the + button */
+  .format-tab-list {
+    display: flex;
+    flex: 0 1 auto;
+    gap: var(--tab-gap);
+    align-items: flex-end;
+    min-inline-size: 0;
+    max-inline-size: calc(100% - var(--ctrl-h) - var(--tab-gap));
+    block-size: var(--tab-h);
+    overflow: visible;
+  }
+
+  /* Individual Tab:
+     - Shrinks cleanly so all tabs remain visible
+     - Inactive tabs have subtle resting separators so adjacent tabs are always legible before hover */
+  .format-tab-item {
+    position: relative;
+    z-index: var(--z-local);
+    display: inline-flex;
+    flex: 0 1 auto;
+    gap: var(--space-1);
+    align-items: center;
+    justify-content: space-between;
+    min-inline-size: var(--tab-min-w);
+    max-inline-size: var(--tab-max-w);
+    block-size: var(--ctrl-h);
+    padding-block: 0;
+    padding-inline: 0 calc((var(--ctrl-h) - var(--tab-remove-size)) / 2);
+    margin-block-end: var(--tab-gap);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-base);
+    line-height: var(--lh-tight);
+    color: var(--ui-shell-text);
+    white-space: nowrap;
+    background-color: transparent;
+    background-clip: padding-box;
+    border: none;
+    border-radius: var(--radius);
+  }
+
+  .format-tab-item.is-single {
+    padding-inline-end: 0;
+  }
+
+  /* Subtle vertical separator between adjacent inactive tabs and before the + button */
+  .format-tab-item:not(.active)::after {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: calc(
+      -1 *
+      var(--tab-gap) /
+      2 -
+      var(--border-hairline) /
+      2
+    );
+    inline-size: var(--border-hairline);
+    block-size: var(--space-4);
+    pointer-events: none;
+    content: "";
+    background-color: var(--ui-shell-divider);
+    border-radius: var(--radius-pill);
+    transform: translateY(-50%);
+  }
+
+  /* Hide separator next to active, hovered tabs, or hovered/open + button */
+  .format-tab-item:not(.active):hover::after,
+  .format-tab-item:not(.active):has(+ .active)::after,
+  .format-tab-item:not(.active):has(+ :hover)::after,
+  .floating-format-island:has(
+      .format-add-btn:hover,
+      .format-add-btn[aria-expanded="true"]
+    )
+    .format-tab-item:not(.active):last-child::after {
+    opacity: 0;
+  }
+
+  .format-tab-item:hover:not(.active) {
+    z-index: var(--z-local);
+    color: var(--text-main);
+    background-color: var(--ui-shell-hover);
+  }
+
+  /* Active Browser Tab:
+     - Height = var(--ctrl-h) + var(--tab-gap), padding-block-end = var(--tab-gap) -> zero vertical label jump
+     - Concave fillets = var(--radius-fillet) === var(--radius-canvas) -> concentric with + and hovered neighbors */
+  .format-tab-item.active {
+    z-index: var(--z-elevated);
+    block-size: var(--tab-h);
+    padding-block-end: var(--tab-gap);
+    margin-block-end: 0;
+    color: var(--text-main);
+    background-color: var(--ui-surface);
+    border: none;
+    border-start-start-radius: var(--radius-tab);
+    border-start-end-radius: var(--radius-tab);
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  /* Native GPU-antialiased 2-layer concave fillets:
+     Back layer overlaps tab & canvas by 1px (zero seams);
+     Front ::after carves exact native border-radius in --ui-shell-bg (identical smoothing to tab corners) */
+  .format-tab-fillet {
+    position: absolute;
+    inset-block-end: calc(-1 * var(--border-hairline));
+    inline-size: calc(var(--radius-fillet) + var(--border-hairline));
+    block-size: calc(var(--radius-fillet) + var(--border-hairline));
+    pointer-events: none;
+    background-color: var(--ui-surface);
+  }
+
+  .format-tab-fillet::after {
+    position: absolute;
+    inset-block-start: 0;
+    inline-size: var(--radius-fillet);
+    block-size: var(--radius-fillet);
+    content: "";
+    background-color: var(--ui-shell-bg);
+  }
+
+  .format-tab-fillet.is-right {
+    inset-inline-end: calc(-1 * var(--radius-fillet));
+  }
+
+  .format-tab-fillet.is-right::after {
+    inset-inline-end: 0;
+    border-end-start-radius: var(--radius-fillet);
+  }
+
+  .format-tab-fillet.is-left {
+    inset-inline-start: calc(-1 * var(--radius-fillet));
+  }
+
+  .format-tab-fillet.is-left::after {
+    inset-inline-start: 0;
+    border-end-end-radius: var(--radius-fillet);
+  }
+
+  .format-tab-trigger {
+    display: inline-flex;
+    flex: 1 1 auto;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: flex-start;
+    min-inline-size: 0;
+    block-size: 100%;
+    padding-block: 0;
+    padding-inline: var(--space-4) var(--space-1);
+    overflow: hidden;
+    font: inherit;
+    line-height: var(--lh-tight);
+    color: inherit;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius);
+  }
+
+  .format-tab-trigger:focus-visible,
+  .format-tab-remove:focus-visible {
+    outline: var(--border-hairline) solid var(--ui-focus);
+    outline-offset: calc(-1 * var(--border-hairline));
+  }
+
+  .format-tab-item.is-single .format-tab-trigger {
+    padding-block: 0;
+    padding-inline: var(--space-5);
+  }
+
+  .format-tab-meta {
+    flex: 0 0 auto;
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-base);
+    font-variant-numeric: tabular-nums lining-nums;
+    line-height: var(--lh-tight);
+    color: var(--text-faint);
+  }
+
+  .format-tab-item.active .format-tab-meta {
+    color: var(--text-muted);
+  }
+
+  /* Compression Tier 1: equal flex-basis 0 so hovering or switching tabs causes ZERO width jitter */
+  .format-tab-list.is-compressed {
+    flex: 1 1 auto;
+  }
+
+  .format-tab-list.is-compressed .format-tab-item,
+  .format-tab-list.is-compressed .format-tab-item.active {
+    flex: 1 1 0;
+    min-inline-size: var(--tab-compact-min-w);
+  }
+
+  .format-tab-list.is-compressed .format-tab-meta {
+    display: none;
+  }
+
+  .format-tab-list.is-compressed .format-tab-trigger {
+    padding-block: 0;
+    padding-inline: var(--space-3) var(--space-1);
+  }
+
+  /* Compression Tier 2: overlay close button on hover without mutating layout flow (zero jitter!) */
+  .format-tab-list.is-compact .format-tab-trigger {
+    padding-block: 0;
+    padding-inline: var(--space-2) var(--space-1);
+  }
+
+  .format-tab-remove {
+    font-size: var(--fs-base);
+    line-height: var(--lh-tight);
+    border-radius: var(--radius-pill);
+  }
+
+  .format-tab-remove svg {
+    display: block;
+  }
+
+  .format-tab-item:not(.active) .format-tab-meta {
+    color: var(--ui-shell-text);
+    opacity: var(--opacity-muted);
+  }
+
+  .format-tab-item:not(.active) .format-tab-remove {
+    color: var(--ui-shell-text);
+    opacity: var(--opacity-muted);
+  }
+
+  .format-tab-item:not(.active) .format-tab-remove:hover:not(:disabled),
+  .format-tab-item:not(.active) .format-tab-remove:focus-visible:not(:disabled),
+  .format-tab-item:not(.active) .format-tab-remove:active:not(:disabled) {
+    opacity: 1;
+  }
+
+  .format-tab-list.is-compact .format-tab-item:not(.active) .format-tab-remove {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: calc((var(--ctrl-h) - var(--tab-remove-size)) / 2);
+    pointer-events: none;
+    background-color: var(--ui-shell-hover);
+    opacity: 0;
+    transform: translateY(-50%);
+  }
+
+  .format-tab-list.is-compact
+    .format-tab-item:not(.active):hover
+    .format-tab-remove,
+  .format-tab-list.is-compact
+    .format-tab-item:not(.active):focus-within
+    .format-tab-remove {
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  .format-tab-list.is-compact
+    .format-tab-item:not(.active)
+    .format-tab-remove:hover:not(:disabled) {
+    color: var(--text-danger);
+    background-color: var(--danger-subtle);
+  }
+}
